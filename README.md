@@ -88,6 +88,7 @@ assets/         部署权重、内置示例及回归测试数据
 app.py          Streamlit 入口
 start.cmd       Windows 通用启动脚本
 start-gpu.cmd   Windows CUDA 启动脚本
+download_vision_models.py  下载可选内容识别权重
 ```
 
 ## 数据与模型说明
@@ -106,19 +107,20 @@ start-gpu.cmd   Windows CUDA 启动脚本
 - `user_data/`：上传图片、图库、任务和重建输出；
 - `evaluations/`：评测和实验输出；
 - `docs/`、`report_assets/`：实验报告、截图等材料；
-- `assets/vision/`：约 150 MB 的可选识别权重。
+- `assets/vision/`：不提交到仓库，但已发布到 GitHub Release，可通过脚本下载。
 
 训练中心的数据集和模型均为空时属于正常状态，不影响重建主流程。新增训练数据后可参考 `training/` 中的脚本入口；COCO 离线实验需要将数据放在 `dataset/coco2017/`。
 
 ### 可选：启用内容识别
 
-内容识别不是重建主流程所必需。需要时：
+内容识别不是重建主流程所必需。需要时先安装依赖，并下载约 150 MB 的模型权重：
 
 ```powershell
 python -m pip install -r requirements-vision.txt
+python download_vision_models.py
 ```
 
-然后把以下文件放入 `assets/vision/`：
+脚本会把以下文件下载到 `assets/vision/`，并校验 SHA-256；已经存在且校验通过的文件会自动跳过：
 
 ```text
 yolo11n.pt
@@ -126,6 +128,8 @@ tokenizer.json
 vision_model_quantized.onnx
 text_model_quantized.onnx
 ```
+
+也可以从 [vision-models-v1 Release](https://github.com/348927842/Digital-Fragment-Reconstruction/releases/tag/vision-models-v1) 手动下载这四个文件并放入 `assets/vision/`。
 
 `tokenizer.json` 与两个 ONNX 文件来自 `Xenova/clip-vit-base-patch32` 的 ONNX 导出，`yolo11n.pt` 为 Ultralytics YOLO11n 权重。缺少这些文件时，识别接口会返回不可用信息，重建、下载和历史任务不受影响。
 
