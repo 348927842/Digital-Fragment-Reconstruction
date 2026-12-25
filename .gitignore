@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Local data and generated results
+user_data/
+dataset/
+evaluations/
+models/
+*.log
+
+# Optional large vision weights
+assets/vision/
+
+# Frontend dependencies and build output
+web/node_modules/
+web/dist/
+
+# Reports, local archives and workspace files
+docs/
+report_assets/
+legacy_source/
+要求/
+.idea/
+.vscode/
+.playwright-mcp/
+.review1221/
+smoke.png
+AGENTS.md
+PROGRESS.md
+MIGRATION.md

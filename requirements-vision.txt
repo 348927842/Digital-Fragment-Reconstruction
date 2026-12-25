@@ -1,0 +1,6 @@
+-r requirements.txt
+
+# Optional local content recognition.
+ultralytics==8.4.234
+rapidocr-onnxruntime==1.4.4
+tokenizers>=0.20
